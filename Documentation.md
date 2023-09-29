@@ -39,4 +39,18 @@ String | addAnimal | Добавляет в БД новое животное
 String | changeStatusAnimal | Меняет статус животного
 String | removeAnimal(Long id) | Удаляет животное из БД
 
+### `UserService`
+___Описание:___ Работа с базой данных волонтеров. Принимает желающий стать волонтерами, а так же удаляет из БД. Отправляет уведомление волонтерам.
+
+___Зависимости:___ UserRepository
+
+___Используемые БД:___ 
+[User](https://www.notion.so/Users-e7e464885467446eb6dd19b9e52b3127?pvs=21&gt)
+
+___Методы:___
+Тип возвращаемого значения | Название и принимаемые аргументы | Краткое описание
+-- | -- | --
+String | addUserBlacklist(Long id, String messageBlock) | Добавляет пользователя в черный список, с указанной причиной
+String | addUserAnimal(Long id, Long idAnimal) | Добавляет пользователю, взятое им, животное.
+String | extendProbationPeriod(Long id, Integer term) | Продлевает испытательный срок пользователю.
 
