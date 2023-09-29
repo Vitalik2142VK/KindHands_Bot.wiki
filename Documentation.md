@@ -8,10 +8,8 @@ ___Описание___: Работа с базой данных волонтер
 ___Зависимости___: VolunteerRepository, UserRepository
 
 ___Используемые БД___:
-
-[Volunteer](&lt;https://www.notion.so/Volunteer-c3826b4593d445b980390f051feaa731?pvs=21&gt)
-
-[User](&lt;https://www.notion.so/Users-e7e464885467446eb6dd19b9e52b3127?pvs=21&gt)
+[Volunteer](https://www.notion.so/Volunteer-c3826b4593d445b980390f051feaa731?pvs=21&gt), 
+[User](https://www.notion.so/Users-e7e464885467446eb6dd19b9e52b3127?pvs=21&gt)
 
 ___Методы:___
 Тип возвращаемого значения | Название и принимаемые аргументы | Краткое описание
@@ -27,5 +25,3 @@ String | addUserAnimal(Long id, Long idAnimal) | Добавляет пользо
 String | extendProbationPeriod(Long id, Integer term) | Продлевает испытательный срок пользователю.
 
 
-
-[Базы данных](https://www.notion.so/297cb574b379459294af9c9ebf7ec4c6?pvs=21)](https://www.notion.so/297cb574b379459294af9c9ebf7ec4c6?pvs=21)
