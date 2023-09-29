@@ -1,23 +1,31 @@
 # Документация
 
-# Классы
-# Services
+##  Services
+### `VolunteerService`
 
-[`[VolunteerService](https://www.notion.so/VolunteerService-e69b6ce4ac104ce0b1387015a7e2ad8c?pvs=21)`](https://www.notion.so/VolunteerService-e69b6ce4ac104ce0b1387015a7e2ad8c?pvs=21)
+___Описание___: Работа с базой данных волонтеров. Принимает желающий стать волонтерами, а так же удаляет из БД. Отправляет уведомление волонтерам.
 
-[`[AnimalService](https://www.notion.so/AnimalService-c82563b37548475e9be483d09d48d98e?pvs=21)`](https://www.notion.so/AnimalService-c82563b37548475e9be483d09d48d98e?pvs=21)
+___Зависимости___: VolunteerRepository, UserRepository
 
-[User`Service`](https://www.notion.so/[UserService](https://www.notion.so/UserService-5091b4170d924fde81a22f9b86b8156b?pvs=21)-5091b4170d924fde81a22f9b86b8156b?pvs=21)
+___Используемые БД___:
 
-[`[KindHandsBot](https://www.notion.so/KindHandsBot-3bd823e81a7541b79f5e837e9808650a?pvs=21)`](https://www.notion.so/KindHandsBot-3bd823e81a7541b79f5e837e9808650a?pvs=21)
+[Volunteer](&lt;https://www.notion.so/Volunteer-c3826b4593d445b980390f051feaa731?pvs=21&gt)
 
-[`[ChoosingAction](https://www.notion.so/ChoosingAction-551870410bc64ceb8b74f440a9b154ff?pvs=21)`](https://www.notion.so/ChoosingAction-551870410bc64ceb8b74f440a9b154ff?pvs=21)
+[User](&lt;https://www.notion.so/Users-e7e464885467446eb6dd19b9e52b3127?pvs=21&gt)
 
-[[ProcessingBotMessages](https://www.notion.so/ProcessingBotMessages-a7d05e8a57a146f18712fd29964e996a?pvs=21)](https://www.notion.so/ProcessingBotMessages-a7d05e8a57a146f18712fd29964e996a?pvs=21)
+___Методы:___
+Тип возвращаемого значения | Название и принимаемые аргументы | Краткое описание
+-- | -- | --
+String |   | Отправляет строку пользователю, о том что идет поиск волонтера
+String |   | Отправляет строку пользователю, о том что волонтер найден
+String | addVolunteer(Update, String phone) | Сохраняет пользователя в БД Volunteer и отправляет строку, о том что волонтер принят
+String | deleteVolunteer(Update) | Удаляет волонтера из БД Volunteer и отправляет строку, о том что волонтер удален
+List<SendMessage> | getAdoptedVolunteers |  
+(Update) | Находит список свободных волонтеров и конвертирует в SendMessage с сообщением о том что пользователю нужна помощь |  
+String | addUserBlacklist(Long id, String messageBlock) | Добавляет пользователя в черный список, с указанной причиной
+String | addUserAnimal(Long id, Long idAnimal) | Добавляет пользователю, взятое им, животное.
+String | extendProbationPeriod(Long id, Integer term) | Продлевает испытательный срок пользователю.
 
-[[NavigationMenu](https://www.notion.so/NavigationMenu-1f9c1dcdc4b14933b3a97300ea0abd38?pvs=21)](https://www.notion.so/NavigationMenu-1f9c1dcdc4b14933b3a97300ea0abd38?pvs=21)
 
-[`[Shelter](https://www.notion.so/Shelter-fc17ad08cf4740fc9b697975cec5b9df?pvs=21)`](https://www.notion.so/Shelter-fc17ad08cf4740fc9b697975cec5b9df?pvs=21)
 
-[`[SendData](https://www.notion.so/SendData-e82b0bcedc104c08a7d6c252b38d973c?pvs=21)`](https://www.notion.so/SendData-e82b0bcedc104c08a7d6c252b38d973c?pvs=21)
-[[Базы данных](https://www.notion.so/297cb574b379459294af9c9ebf7ec4c6?pvs=21)](https://www.notion.so/297cb574b379459294af9c9ebf7ec4c6?pvs=21)
+[Базы данных](https://www.notion.so/297cb574b379459294af9c9ebf7ec4c6?pvs=21)](https://www.notion.so/297cb574b379459294af9c9ebf7ec4c6?pvs=21)
