@@ -24,4 +24,19 @@ String | addUserBlacklist(Long id, String messageBlock) | Добавляет п�
 String | addUserAnimal(Long id, Long idAnimal) | Добавляет пользователю, взятое им, животное.
 String | extendProbationPeriod(Long id, Integer term) | Продлевает испытательный срок пользователю.
 
+### `AnimalService`
+___Описание:___ Работа с базой данных животных. Волонтер добавляет животное, а так же удаляет из БД.
+
+___Зависимости:___
+
+___Используемые БД:___
+
+___Методы:___
+Тип возвращаемого значения | Название и принимаемые аргументы | Краткое описание
+-- | -- | --
+  | getAllAnimals() | Возвращает список всех животных
+String | addAnimal | Добавляет в БД новое животное
+String | changeStatusAnimal | Меняет статус животного
+String | removeAnimal(Long id) | Удаляет животное из БД
+
 
