@@ -52,3 +52,67 @@ String | addUserBlacklist(Long id, String messageBlock) | Добавляет п�
 String | addUserAnimal(Long id, Long idAnimal) | Добавляет пользователю, взятое им, животное.
 String | extendProbationPeriod(Long id, Integer term) | Продлевает испытательный срок пользователю.
 
+# KindHandsBot
+___Описание:___ Основной класс для работы бота. Здесь описываются только методы, которые были созданы нами. Методы, которые наследуются от TelegramLongPollingBot, здесь не описываются.
+___Зависимости:___ BotConfig
+
+___Методы:___
+Тип возвращаемого значения | Название и принимаемые аргументы | Краткое описание
+-- | -- | --
+void | sendMessage(SendMessage message) | Отправляет ответ пользователю
+void | sendMessage(EditMessageText message) | -
+
+# ChoosingAction
+___Описание:___ Переопределяет полученные данные в требуемый класс или метод, через switch, для разгрузки класса [KindHandsBot](https://www.notion.so/KindHandsBot-3bd823e81a7541b79f5e837e9808650a?pvs=21&gt)
+
+___Зависимости:___ KindHandsBot, UserRepository, ForVolunteers
+
+___Методы:___
+Тип возвращаемого значения | Название и принимаемые аргументы | Краткое описание
+-- | -- | --
+void | textCommands(Update update) | Обрабатывает, введенный пользователем, текст или текстовые команды
+boolean | checkUser(Update update) | Проверяет пользователя на блокировку
+void | buttonCommands(Update update) | Обрабатывает, выбранную пользователем, кнопку.
+void | menuShelterHandler(ProcessingBotMessages botMessages, String callbackData) | Обработка кнопок "меню приюта"
+
+# ProcessingBotMessages
+___Описание:___ Нужен для более удобной обработки и отправки ответов боту в виде класс `SendMessage`, для более удобного тестирования, а также не перегружать `KindHandsBot`
+
+___Зависимости:___
+
+___Методы:___  
+Тип возвращаемого значения | Название и принимаемые аргументы | Краткое описание
+-- | -- | --
+SendMessage | startCommand() | Отправка сообщения при команде /start
+SendMessage | defaultMessage() | Отправка сообщения при получении не корректных данных
+EditMessageText | editExistMessage(String text) | Редактирование текста  существующего сообщения, на передаваемый параметром
+
+# NavigationMenu
+___Описание:___ Класс для обработки нажатых кнопок, в предлагаемом меню.
+
+___Зависимости:___
+
+___Методы:___ 
+Тип возвращаемого значения | Название и принимаемые аргументы | Краткое описание
+-- | -- | --
+SendMessage | choosingShelter(long) | Выводит на экран кнопки выбора приюта.
+EditMessageText | menuShelter(Update update, String shelter) | Редактирует сообщение, отправленное ботом на кнопки Меню приюта
+SendMessage | returnMessage(String text) | Преобразования переданную строку в sendMessage.
+SendMessage | blockedMessage() | Выводит сообщение заблокированному пользователю
+
+# Shelter
+___Описание:___ Интерфейс для вывода данных о приютах
+
+___Наследники:___ DogShelter, CatShelter
+
+___Методы:___ 
+Тип возвращаемого значения | Название и принимаемые аргументы | Краткое описание
+-- | -- | --
+SendMessage | choosingShelter(long) | Выводит на экран кнопки выбора приюта.
+EditMessageText | menuShelter(Update update, String shelter) | Редактирует сообщение, отправленное ботом на кнопки Меню приюта
+SendMessage | returnMessage(String text) | Преобразования переданную строку в sendMessage.
+SendMessage | blockedMessage() | Выводит сообщение заблокированному пользователю
+
+# SendData
+
+
