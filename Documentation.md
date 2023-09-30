@@ -1,7 +1,5 @@
-# Документация
-
-##  Services
-### `VolunteerService`
+#  Services
+## `VolunteerService`
 
 ___Описание___: Работа с базой данных волонтеров. Принимает желающий стать волонтерами, а так же удаляет из БД. Отправляет уведомление волонтерам.
 
@@ -24,7 +22,7 @@ String | addUserBlacklist(Long id, String messageBlock) | Добавляет п�
 String | addUserAnimal(Long id, Long idAnimal) | Добавляет пользователю, взятое им, животное.
 String | extendProbationPeriod(Long id, Integer term) | Продлевает испытательный срок пользователю.
 
-### `AnimalService`
+## `AnimalService`
 ___Описание:___ Работа с базой данных животных. Волонтер добавляет животное, а так же удаляет из БД.
 
 ___Зависимости:___
@@ -39,7 +37,7 @@ String | addAnimal | Добавляет в БД новое животное
 String | changeStatusAnimal | Меняет статус животного
 String | removeAnimal(Long id) | Удаляет животное из БД
 
-### `UserService`
+## `UserService`
 ___Описание:___ Работа с базой данных волонтеров. Принимает желающий стать волонтерами, а так же удаляет из БД. Отправляет уведомление волонтерам.
 
 ___Зависимости:___ UserRepository
