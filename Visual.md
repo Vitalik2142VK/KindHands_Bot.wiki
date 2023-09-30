@@ -1,3 +1,4 @@
 # API
 
-<image src="/images/API.png" alt="API">
+![API](API.png)
+
