@@ -152,7 +152,7 @@ String | printRecommendationsForHouseAdultAnimal()| Метод выдает сп
 String | printRecommendationsForHouseDisabledAnimal()| Метод выдает список рекомендаций по обустройству дома для животного с ограниченными возможностями (зрение, передвижение).
 String | printRejectionReason()|  Метод выдает список причин, почему могут отказать и не дать забрать собаку из приюта.
 
-## SendDogData
+###  SendDogData
 
 ___Описание:___ Класс для отправки сообщений для приюта собак. Расширяет SendAnimalData. Здесь описываются только дополнительные методы.
 
@@ -164,7 +164,7 @@ ___Методы:___
 String | printInformationToVerifiedDogHandlers() | Метод выдает рекомендации по проверенным кинологам для дальнейшего обращения к ним
 String | printInitialCommunicationCynologistAdvices() | Метод выдает советы кинолога по первичному общению с собакой
 
-## SendDogData
+###  SendDogData
 
 ___Описание:___ Класс для отправки сообщений для приюта кошек. Расширяет SendAnimalData.
 
