@@ -164,7 +164,7 @@ ___Методы:___
 String | printInformationToVerifiedDogHandlers() | Метод выдает рекомендации по проверенным кинологам для дальнейшего обращения к ним
 String | printInitialCommunicationCynologistAdvices() | Метод выдает советы кинолога по первичному общению с собакой
 
-###  SendDogData
+###  SendCatData
 
 ___Описание:___ Класс для отправки сообщений для приюта кошек. Расширяет SendAnimalData.
 
