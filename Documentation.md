@@ -133,6 +133,43 @@ void | sendDailyReportReminder()| Метод для отправки напом�
 void | sendDailyReportNotReceived() | Метод для отправки сообщения усыновителю "Нет отчета".   @Scheduled(cron = "0 00 21 * * *") // каждый день в 21 всем усыновителям, не приславшим отчет
 void | checkDailyReportReceived() | Метод выявления тех, кто не отправлял отчет уже больше 2 дней.  @Scheduled(cron = "0 30 21 * * *") // каждый день в 12
 
+## CheckMethods
+
+___Описание:___ Класс для методов, проверяющих полученные данные.
+
+___Методы:___
+Тип возвращаемого значения | Название и принимаемые аргументы | Краткое описание
+-- | -- | --
+String | checkNumberPhone(String phone)| Метод проверки и приведения телефонного номера к формату +7(ххх)ххх-хх-хх
+List <String> | checkFullName(String fullName)| Метод проверки полного имени пользователя
+
+## MessagesBotFromControllers
+
+___Описание:___ Отправляет зарегистрированным пользователям сообщения в боте, отправленные из контроллеров.
+
+___Зависимости:___ `KindHandsBot`
+
+___Методы:___
+Тип возвращаемого значения | Название и принимаемые аргументы | Краткое описание
+-- | -- | --
+void | sendMessageUser(User user, String message) | Отправляет пользователю сообщение в боте.
+void | sendMessageUsers(List<User> users, String message)| Отправляет группе пользователей сообщение в боте.
+
+
+## NavigationMenu
+
+___Описание:___ Класс для отображения кнопок пользователю и возвращения результата вывода.
+
+___Методы:___
+Тип возвращаемого значения | Название и принимаемые аргументы | Краткое описание
+-- | -- | --
+SendMessage  | choosingShelter(long chatId) | Метод, выводящий на экран кнопки выбора приюта.
+EditMessageText | menuShelter(Update update, String shelter)| Метод, выводящий на экран кнопки "меню" приюта.
+EditMessageText | menuAssistShelter(Update update)| Метод, выводящий на экран кнопки меню "Помощь приюту".
+EditMessageText | menuShelterInfo(Update update, String shelter)| Метод, выводящий на экран кнопки меню "Узнать информацию о приюте".
+EditMessageText | menuHowGetAnimalFromShelter(Update update, String shelter)| Метод, выводящий на экран кнопки меню "Как взять животное из приюта".
+InlineKeyboardButton |createButton(String text, String callbackData)| Метод, для создания кнопки.
+
 
 ***
 # SendAnimalData
