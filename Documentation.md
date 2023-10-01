@@ -24,7 +24,7 @@ String| errorMessage(), errorMessage(String), errorEditMessage(String)|Мето�
 ___Описание___: Основной класс для работы бота. Здесь описываются только методы, которые были созданы нами. Методы, которые наследуются от TelegramLongPollingBot, здесь не описываются.
 
 
-___Зависимости___: ChoosingAction, BotConfig
+___Зависимости___: `ChoosingAction`, `BotConfig`
 
 
 ___Методы:___
@@ -39,7 +39,7 @@ void |sendMessage(SendMessage), sendMessage(EditMessageText)| Методы дл�
 
 ___Описание___: Работа с БД волонтеров. Принимает желающих стать волонтерами, а так же удаляет из БД. Отправляет уведомление волонтерам. Дает доступ к БД животных, проверка отчетов.
 
-___Зависимости___: VolunteerRepository, UserRepository
+___Зависимости___: `VolunteerRepository`, `UserRepository`
 
 ___Используемые БД___: [Volunteers](https://github.com/Vitalik2142VK/KindHands_Bot/wiki/Database-structure-and-relationships),  [Users](https://github.com/Vitalik2142VK/KindHands_Bot/wiki/Database-structure-and-relationships), [Animals](https://github.com/Vitalik2142VK/KindHands_Bot/wiki/Database-structure-and-relationships)
 
@@ -54,9 +54,10 @@ List<Volunteer>| getAllVolunteers()| Метод получения всех де
 List<Volunteer> | getAllBecomeVolunteers()| Выводит список всех желающих стать волонтером.
 
 ## `AnimalService`
+
 ___Описание:___ Работа с базой данных животных. Волонтер добавляет(удаляет) животное в (из) БД.
 
-___Зависимости:___ AnimalsRepository
+___Зависимости:___ `AnimalsRepository`
 
 ___Используемые БД:___ [Animals](https://github.com/Vitalik2142VK/KindHands_Bot/wiki/Database-structure-and-relationships)
 
@@ -71,7 +72,7 @@ String | removeAnimal(Long id) | Метод удаляет животное из
 ## `UserService`
 ___Описание:___ Работа с базой данных пользователей. Добавление животного пользователю. Связь с волонтером.
 
-___Зависимости:___ UserRepository
+___Зависимости:___ `UserRepository`
 
 ___Используемые БД:___ [Users](https://github.com/Vitalik2142VK/KindHands_Bot/wiki/Database-structure-and-relationships)
 
@@ -83,3 +84,96 @@ String | addUserAnimal(Long idUser, Long idAnimal) | Метод добавляе
 String | extendProbationPeriod(Long id, Integer term) | Метод продлевает испытательный срок пользователю.
 Collection<User>| needVolunteerHelper() | Метод получения всех пользователей, запросивших  помощь волонтера.
 String | isNeedHelp(Long id)| Метод для изменения значения поля needHelp у пользователя после оказания помощи.
+
+
+***
+# Shelters
+
+## ProcessingBotMessages
+
+___Описание:___ Класс для обработки и отправки сообщений.
+
+___Зависимости:___ `UserRepository`, `ReportAnimalRepository`, `ReportAnimalPhotoRepository`,  `TamedAnimalRepository`, `VolunteersRepository` 
+
+___Методы:___
+Тип возвращаемого значения | Название и принимаемые аргументы | Краткое описание
+-- | -- | --
+SendMessage | startCommand()| Отправка сообщения при старте бота.
+EditMessageText |reportAnimalCommand()| Переводит статус бота на принятие отчета от пользователя.
+EditMessageText |setUserContactCommand()| Переводит статус бота на принятие контактных данных от пользователя.
+EditMessageText | becomeVolunteerCommand()|Переводит статус бота на стать волонтером.
+SendMessage |setReportAnimalPhoto(java.io.File photo)|Создает отчет и добавляет, переданную пользователем фотографию без текста.
+ReportAnimalPhoto |saveReportPhoto(File photo)|Сохранение фотографий отчетов.
+SendMessage |setReportAnimal() |В созданном ранее отчете, добавляет описание от пользователя.
+SendMessage | setNumberPhoneUser() |Проверка и сохранение номера телефона пользователя.
+SendMessage | setFullNameUser()|Проверка и сохранение полного имени пользователя.
+SendMessage | becomeVolunteer()|Создает желающего стать волонтером.
+SendMessage | defaultMessage()| Отправка сообщения при вводе некорректных данных со стороны пользователя.
+byte[] | makeLoweredPhoto(Path photo)| Метод для уменьшения размера фотографии.
+EditMessageText | editExistMessage(String text) | Метод для редактирования существующего сообщения бота.
+SendMessage | returnMessage(String text)| Преобразования Строки в sendMessage.
+SendMessage | blockedMessage(User user)|  Отправка сообщения для заблокированных пользователей.
+void | changeStateBot(BotState botState, long chatId)| Меняет статус бота для пользователя на NULL.
+SendMessage | returnMessageUser(User user, String text) |  Oтправка сообщения пользователю.
+EditMessageText | userNeedHelp()|Пользователь запроси помощь волонтера и получил сообщение об этом, меняется значение поля needHelp.
+
+##  ActionOnTime
+
+___Описание:___ Класс для отправки сообщений по времени.
+
+___Зависимости:___ `KindHandsBot`,  `TamedAnimalRepository`, `TamedCatRepository`,`TamedDogRepository`
+
+___Используемые БД:___ [DB](https://github.com/Vitalik2142VK/KindHands_Bot/wiki/Database-structure-and-relationships)
+
+
+___Методы:___
+Тип возвращаемого значения | Название и принимаемые аргументы | Краткое описание
+-- | -- | --
+void | sendDailyReportReminder()| Метод для отправки напоминания усыновителю об отправке отчета.  @Scheduled(cron = "0 00 18 * * *") // каждый день в 18 всем усыновителям.
+void | sendDailyReportNotReceived() | Метод для отправки сообщения усыновителю "Нет отчета".   @Scheduled(cron = "0 00 21 * * *") // каждый день в 21 всем усыновителям, не приславшим отчет
+void | checkDailyReportReceived() | Метод выявления тех, кто не отправлял отчет уже больше 2 дней.  @Scheduled(cron = "0 30 21 * * *") // каждый день в 12
+
+
+***
+# SendAnimalData
+
+## SendAnimalData
+
+___Описание:___ Функциональный интерфейс для классов `SendCatData`, `SendDogData`.
+
+___Методы:___
+Тип возвращаемого значения | Название и принимаемые аргументы | Краткое описание
+-- | -- | --
+String | PrintTheAnimalIntroductionRules() | Метод выдает правила знакомства с животным до того, как забрать его из приюта.
+String |printListOfDocuments()|  Метод выдает список документов, необходимых для того, чтобы взять животное из приюта.
+String | printRecommendationsForTransporting() | Метод выдает список рекомендаций по транспортировке животного.
+String | printRecommendationsForHouseSmallAnimal() |  Метод выдает список рекомендаций по обустройству дома для щенка/котенка.
+String | printRecommendationsForHouseAdultAnimal()| Метод выдает список рекомендаций по обустройству дома для взрослого животного.
+String | printRecommendationsForHouseDisabledAnimal()| Метод выдает список рекомендаций по обустройству дома для животного с ограниченными возможностями (зрение, передвижение).
+String | printRejectionReason()|  Метод выдает список причин, почему могут отказать и не дать забрать собаку из приюта.
+
+## SendDogData
+
+___Описание:___ Класс для отправки сообщений для приюта собак. Расширяет SendAnimalData. Здесь описываются только дополнительные методы.
+
+___Зависимости:___ `SendAnimalData`
+
+___Методы:___
+Тип возвращаемого значения | Название и принимаемые аргументы | Краткое описание
+-- | -- | --
+String | printInformationToVerifiedDogHandlers() | Метод выдает рекомендации по проверенным кинологам для дальнейшего обращения к ним
+String | printInitialCommunicationCynologistAdvices() | Метод выдает советы кинолога по первичному общению с собакой
+
+## SendDogData
+
+___Описание:___ Класс для отправки сообщений для приюта кошек. Расширяет SendAnimalData.
+
+___Зависимости:___ `SendAnimalData`
+
+
+
+
+
+
+
+
