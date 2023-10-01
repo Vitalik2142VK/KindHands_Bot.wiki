@@ -41,7 +41,7 @@ ___Описание___: Работа с БД волонтеров. Приним�
 
 ___Зависимости___: VolunteerRepository, UserRepository
 
-___Используемые БД___: [Volunteer](https://github.com/Vitalik2142VK/KindHands_Bot/wiki/Database-structure-and-relationships),  [User](https://github.com/Vitalik2142VK/KindHands_Bot/wiki/Database-structure-and-relationships), [Animal](https://github.com/Vitalik2142VK/KindHands_Bot/wiki/Database-structure-and-relationships)
+___Используемые БД___: [Volunteers](https://github.com/Vitalik2142VK/KindHands_Bot/wiki/Database-structure-and-relationships),  [Users](https://github.com/Vitalik2142VK/KindHands_Bot/wiki/Database-structure-and-relationships), [Animals](https://github.com/Vitalik2142VK/KindHands_Bot/wiki/Database-structure-and-relationships)
 
 ___Методы:___
 Тип возвращаемого значения | Название и принимаемые аргументы | Краткое описание
@@ -58,7 +58,7 @@ ___Описание:___ Работа с базой данных животных
 
 ___Зависимости:___ AnimalsRepository
 
-___Используемые БД:___ [Animal](https://github.com/Vitalik2142VK/KindHands_Bot/wiki/Database-structure-and-relationships)
+___Используемые БД:___ [Animals](https://github.com/Vitalik2142VK/KindHands_Bot/wiki/Database-structure-and-relationships)
 
 ___Методы:___
 Тип возвращаемого значения | Название и принимаемые аргументы | Краткое описание
@@ -73,7 +73,7 @@ ___Описание:___ Работа с базой данных пользова
 
 ___Зависимости:___ UserRepository
 
-___Используемые БД:___ [User](https://github.com/Vitalik2142VK/KindHands_Bot/wiki/Database-structure-and-relationships)
+___Используемые БД:___ [Users](https://github.com/Vitalik2142VK/KindHands_Bot/wiki/Database-structure-and-relationships)
 
 ___Методы:___
 Тип возвращаемого значения | Название и принимаемые аргументы | Краткое описание
