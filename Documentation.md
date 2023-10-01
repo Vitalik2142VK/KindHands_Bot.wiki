@@ -1,13 +1,32 @@
 #  Services
+## `ChoosingAction`
+
+___Описание___: Переопределяет полученные данные в требуемый класс или метод.
+
+___Зависимости___: KindHandsBot, VolunteerRepository, UserRepository, ReportAnimalRepository, ReportAnimalPhotoRepository, TamedAnimalRepository
+
+___Методы:___
+Тип возвращаемого значения | Название и принимаемые аргументы | Краткое описание
+-- | -- | --
+| textCommands() | Метод для обработки, введенного пользователем, текста или текстовых команд.
+ boolean| boolean checkUser(Update update)   | Метод для проверки пользователя на блокировку.
+| buttonCommands() | Метод для обработки, выбранной пользователем, кнопки.
+|menuShelterHandler(String) | Метод обработки кнопок "меню приюта".
+|menuAssistShelterHandler(String) | Метод обратки кнопок меню "Помощь приюту".
+|menuShelterInfoHandler(String) | Метод обработки кнопок меню "Узнать информацию о приюте".
+|menuHowGetAnimalFromShelterHandler(String) | Метод обработки кнопок меню "Как взять животное из приюта".
+| checkBotState()| Метод проверяет статус пользователя к боту.
+String| errorMessage(), errorMessage(String), errorEditMessage(String)|Методы отправляет сообщение пользователю в случае возникновения ошибки.
+
+
+
 ## `VolunteerService`
 
 ___Описание___: Работа с базой данных волонтеров. Принимает желающий стать волонтерами, а так же удаляет из БД. Отправляет уведомление волонтерам.
 
 ___Зависимости___: VolunteerRepository, UserRepository
 
-___Используемые БД___:
-[Volunteer](https://www.notion.so/Volunteer-c3826b4593d445b980390f051feaa731?pvs=21&gt), 
-[User](https://www.notion.so/Users-e7e464885467446eb6dd19b9e52b3127?pvs=21&gt)
+___Используемые БД___: Volunteer,  User
 
 ___Методы:___
 Тип возвращаемого значения | Название и принимаемые аргументы | Краткое описание
@@ -32,9 +51,9 @@ ___Используемые БД:___
 ___Методы:___
 Тип возвращаемого значения | Название и принимаемые аргументы | Краткое описание
 -- | -- | --
-  | getAllAnimals() | Возвращает список всех животных
-String | addAnimal | Добавляет в БД новое животное
-String | changeStatusAnimal | Меняет статус животного
+Collection| getAllAnimals() | Возвращает список всех животных
+String | addAnimal(Animal animal)| Добавляет в БД новое животное
+String | changeStatusAnimal(Long id) | Меняет статус животного
 String | removeAnimal(Long id) | Удаляет животное из БД
 
 ## `UserService`
